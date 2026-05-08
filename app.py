@@ -64,5 +64,28 @@ def home():
 
     return render_template('index.html', error=error)
 
-if __name__ == '__main__':
-    app.run(debug=True)
+@app.route('/book', methods=['GET', 'POST'])
+def book():
+    booking_type = request.args.get('type', 'general')
+    destination = request.args.get('destination', '')
+    dates = request.args.get('dates', '')
+
+    if request.method == 'POST':
+        # Handle booking form submission
+        name = request.form.get('name')
+        email = request.form.get('email')
+        phone = request.form.get('phone')
+        booking_details = request.form.get('details')
+
+        # In a real app, you'd save this to a database or send to booking service
+        # For now, just show a confirmation
+        return render_template('booking_confirmation.html',
+                             name=name,
+                             booking_type=booking_type,
+                             destination=destination,
+                             dates=dates)
+
+    return render_template('book.html',
+                         booking_type=booking_type,
+                         destination=destination,
+                         dates=dates)

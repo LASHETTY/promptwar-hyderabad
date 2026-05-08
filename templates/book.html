@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Travel - PromptWar Travel</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <main class="page-shell">
+        <header class="topbar">
+            <div class="brand">
+                <span class="brand-mark"><i class="fas fa-plane"></i></span>
+                <div>
+                    <p class="brand-name">PromptWar Travel</p>
+                    <p class="brand-tag">AI-powered itineraries for every adventure.</p>
+                </div>
+            </div>
+            <nav class="nav-links">
+                <a href="/">Home</a>
+                <a href="#plan">Plan Trip</a>
+                <a href="#booking">Book Now</a>
+            </nav>
+        </header>
+
+        <section class="booking-panel">
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <p class="card-title">
+                            {% if booking_type == 'hotel' %}
+                                <i class="fas fa-hotel"></i> Book Hotel
+                            {% elif booking_type == 'flight' %}
+                                <i class="fas fa-plane"></i> Book Flight
+                            {% elif booking_type == 'transport' %}
+                                <i class="fas fa-car"></i> Book Transportation
+                            {% elif booking_type == 'activity' %}
+                                <i class="fas fa-ticket-alt"></i> Book Activity
+                            {% elif booking_type == 'restaurant' %}
+                                <i class="fas fa-utensils"></i> Reserve Restaurant
+                            {% else %}
+                                <i class="fas fa-bookmark"></i> Book Your Travel
+                            {% endif %}
+                        </p>
+                        <p class="card-subtitle">
+                            {% if destination %}
+                                Booking for {{ destination }}
+                                {% if dates %} ({{ dates }}){% endif %}
+                            {% else %}
+                                Complete your booking details below
+                            {% endif %}
+                        </p>
+                    </div>
+                </div>
+
+                <form method="post" class="booking-form">
+                    <div class="form-section">
+                        <h3><i class="fas fa-user"></i> Personal Information</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label><i class="fas fa-user"></i> Full Name</label>
+                                <input type="text" name="name" required placeholder="Enter your full name">
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-envelope"></i> Email Address</label>
+                                <input type="email" name="email" required placeholder="your.email@example.com">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-phone"></i> Phone Number</label>
+                            <input type="tel" name="phone" required placeholder="+1 (555) 123-4567">
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>
+                            {% if booking_type == 'hotel' %}
+                                <i class="fas fa-hotel"></i> Hotel Details
+                            {% elif booking_type == 'flight' %}
+                                <i class="fas fa-plane"></i> Flight Details
+                            {% elif booking_type == 'transport' %}
+                                <i class="fas fa-car"></i> Transportation Details
+                            {% elif booking_type == 'activity' %}
+                                <i class="fas fa-ticket-alt"></i> Activity Details
+                            {% elif booking_type == 'restaurant' %}
+                                <i class="fas fa-utensils"></i> Reservation Details
+                            {% else %}
+                                <i class="fas fa-info-circle"></i> Booking Details
+                            {% endif %}
+                        </h3>
+
+                        {% if booking_type == 'hotel' %}
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label><i class="fas fa-calendar"></i> Check-in Date</label>
+                                    <input type="date" name="checkin" required>
+                                </div>
+                                <div class="form-group">
+                                    <label><i class="fas fa-calendar"></i> Check-out Date</label>
+                                    <input type="date" name="checkout" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label><i class="fas fa-users"></i> Number of Guests</label>
+                                    <select name="guests" required>
+                                        <option value="1">1 Guest</option>
+                                        <option value="2">2 Guests</option>
+                                        <option value="3">3 Guests</option>
+                                        <option value="4">4 Guests</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label><i class="fas fa-bed"></i> Room Type</label>
+                                    <select name="room_type" required>
+                                        <option value="standard">Standard Room</option>
+                                        <option value="deluxe">Deluxe Room</option>
+                                        <option value="suite">Suite</option>
+                                    </select>
+                                </div>
+                            </div>
+                        {% elif booking_type == 'flight' %}
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label><i class="fas fa-plane-departure"></i> Departure City</label>
+                                    <input type="text" name="departure" required placeholder="e.g. New York (NYC)">
+                                </div>
+                                <div class="form-group">
+                                    <label><i class="fas fa-plane-arrival"></i> Arrival City</label>
+                                    <input type="text" name="arrival" value="{{ destination }}" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label><i class="fas fa-calendar"></i> Departure Date</label>
+                                    <input type="date" name="departure_date" required>
+                                </div>
+                                <div class="form-group">
+                                    <label><i class="fas fa-calendar"></i> Return Date</label>
+                                    <input type="date" name="return_date">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-chair"></i> Class</label>
+                                <select name="class" required>
+                                    <option value="economy">Economy</option>
+                                    <option value="premium">Premium Economy</option>
+                                    <option value="business">Business</option>
+                                    <option value="first">First Class</option>
+                                </select>
+                            </div>
+                        {% elif booking_type == 'transport' %}
+                            <div class="form-group">
+                                <label><i class="fas fa-route"></i> Transportation Type</label>
+                                <select name="transport_type" required>
+                                    <option value="car">Rental Car</option>
+                                    <option value="taxi">Taxi/Rideshare</option>
+                                    <option value="train">Train</option>
+                                    <option value="bus">Bus</option>
+                                </select>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label><i class="fas fa-calendar"></i> Pickup Date</label>
+                                    <input type="date" name="pickup_date" required>
+                                </div>
+                                <div class="form-group">
+                                    <label><i class="fas fa-clock"></i> Pickup Time</label>
+                                    <input type="time" name="pickup_time" required>
+                                </div>
+                            </div>
+                        {% elif booking_type == 'activity' %}
+                            <div class="form-group">
+                                <label><i class="fas fa-ticket-alt"></i> Activity Type</label>
+                                <select name="activity_type" required>
+                                    <option value="tour">Guided Tour</option>
+                                    <option value="adventure">Adventure Activity</option>
+                                    <option value="cultural">Cultural Experience</option>
+                                    <option value="food">Food Tour</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label><i class="fas fa-calendar"></i> Activity Date</label>
+                                    <input type="date" name="activity_date" required>
+                                </div>
+                                <div class="form-group">
+                                    <label><i class="fas fa-users"></i> Number of Participants</label>
+                                    <input type="number" name="participants" min="1" value="1" required>
+                                </div>
+                            </div>
+                        {% elif booking_type == 'restaurant' %}
+                            <div class="form-group">
+                                <label><i class="fas fa-utensils"></i> Restaurant Name</label>
+                                <input type="text" name="restaurant" required placeholder="Restaurant name or type">
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label><i class="fas fa-calendar"></i> Reservation Date</label>
+                                    <input type="date" name="reservation_date" required>
+                                </div>
+                                <div class="form-group">
+                                    <label><i class="fas fa-clock"></i> Reservation Time</label>
+                                    <input type="time" name="reservation_time" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-users"></i> Number of Guests</label>
+                                <input type="number" name="guests" min="1" value="2" required>
+                            </div>
+                        {% else %}
+                            <div class="form-group">
+                                <label><i class="fas fa-info-circle"></i> Booking Details</label>
+                                <textarea name="details" rows="4" placeholder="Please provide details about what you'd like to book..." required></textarea>
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-section">
+                        <h3><i class="fas fa-credit-card"></i> Payment Information</h3>
+                        <p class="payment-note">This is a demo booking system. No real payment will be processed.</p>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label><i class="fas fa-credit-card"></i> Card Number</label>
+                                <input type="text" name="card_number" placeholder="1234 5678 9012 3456" required>
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-calendar"></i> Expiry Date</label>
+                                <input type="text" name="expiry" placeholder="MM/YY" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label><i class="fas fa-lock"></i> CVV</label>
+                                <input type="text" name="cvv" placeholder="123" required>
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-map-marker-alt"></i> Billing Address</label>
+                                <input type="text" name="address" placeholder="Street address" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="booking-summary">
+                        <h3><i class="fas fa-receipt"></i> Booking Summary</h3>
+                        <div class="summary-item">
+                            <span>Service:</span>
+                            <span>
+                                {% if booking_type == 'hotel' %}Hotel Booking{% elif booking_type == 'flight' %}Flight Booking{% elif booking_type == 'transport' %}Transportation{% elif booking_type == 'activity' %}Activity Booking{% elif booking_type == 'restaurant' %}Restaurant Reservation{% else %}General Booking{% endif %}
+                            </span>
+                        </div>
+                        {% if destination %}
+                            <div class="summary-item">
+                                <span>Destination:</span>
+                                <span>{{ destination }}</span>
+                            </div>
+                        {% endif %}
+                        {% if dates %}
+                            <div class="summary-item">
+                                <span>Dates:</span>
+                                <span>{{ dates }}</span>
+                            </div>
+                        {% endif %}
+                        <div class="summary-item total">
+                            <span>Estimated Total:</span>
+                            <span>$299.00</span>
+                        </div>
+                    </div>
+
+                    <button class="primary-button" type="submit">
+                        <i class="fas fa-check"></i> Complete Booking
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

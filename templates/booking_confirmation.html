@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmed - PromptWar Travel</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <main class="page-shell">
+        <header class="topbar">
+            <div class="brand">
+                <span class="brand-mark"><i class="fas fa-plane"></i></span>
+                <div>
+                    <p class="brand-name">PromptWar Travel</p>
+                    <p class="brand-tag">AI-powered itineraries for every adventure.</p>
+                </div>
+            </div>
+            <nav class="nav-links">
+                <a href="/">Home</a>
+                <a href="#plan">Plan Trip</a>
+                <a href="#booking">Book Now</a>
+            </nav>
+        </header>
+
+        <section class="confirmation-panel">
+            <div class="card confirmation-card">
+                <div class="confirmation-header">
+                    <div class="success-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h1>Booking Confirmed!</h1>
+                    <p>Thank you for choosing PromptWar Travel. Your booking has been successfully processed.</p>
+                </div>
+
+                <div class="booking-details">
+                    <div class="detail-section">
+                        <h3><i class="fas fa-user"></i> Customer Information</h3>
+                        <div class="detail-item">
+                            <span>Name:</span>
+                            <span>{{ name }}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span>Booking Reference:</span>
+                            <span>#PW{{ range(100000, 999999) | random }}</span>
+                        </div>
+                    </div>
+
+                    <div class="detail-section">
+                        <h3>
+                            {% if booking_type == 'hotel' %}
+                                <i class="fas fa-hotel"></i> Hotel Booking
+                            {% elif booking_type == 'flight' %}
+                                <i class="fas fa-plane"></i> Flight Booking
+                            {% elif booking_type == 'transport' %}
+                                <i class="fas fa-car"></i> Transportation
+                            {% elif booking_type == 'activity' %}
+                                <i class="fas fa-ticket-alt"></i> Activity Booking
+                            {% elif booking_type == 'restaurant' %}
+                                <i class="fas fa-utensils"></i> Restaurant Reservation
+                            {% else %}
+                                <i class="fas fa-bookmark"></i> Booking Details
+                            {% endif %}
+                        </h3>
+                        {% if destination %}
+                            <div class="detail-item">
+                                <span>Destination:</span>
+                                <span>{{ destination }}</span>
+                            </div>
+                        {% endif %}
+                        {% if dates %}
+                            <div class="detail-item">
+                                <span>Dates:</span>
+                                <span>{{ dates }}</span>
+                            </div>
+                        {% endif %}
+                        <div class="detail-item">
+                            <span>Status:</span>
+                            <span class="status confirmed">Confirmed</span>
+                        </div>
+                    </div>
+
+                    <div class="detail-section">
+                        <h3><i class="fas fa-receipt"></i> Payment Summary</h3>
+                        <div class="detail-item">
+                            <span>Service:</span>
+                            <span>
+                                {% if booking_type == 'hotel' %}Hotel Accommodation{% elif booking_type == 'flight' %}Flight Ticket{% elif booking_type == 'transport' %}Transportation Service{% elif booking_type == 'activity' %}Activity Experience{% elif booking_type == 'restaurant' %}Restaurant Reservation{% else %}Travel Service{% endif %}
+                            </span>
+                        </div>
+                        <div class="detail-item total">
+                            <span>Total Amount:</span>
+                            <span>$299.00</span>
+                        </div>
+                        <div class="detail-item">
+                            <span>Payment Method:</span>
+                            <span>Credit Card (ending in ****)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="confirmation-actions">
+                    <a href="/" class="secondary-button">
+                        <i class="fas fa-home"></i> Back to Home
+                    </a>
+                    <a href="/book" class="primary-button">
+                        <i class="fas fa-plus"></i> Book Another Service
+                    </a>
+                </div>
+
+                <div class="confirmation-note">
+                    <i class="fas fa-info-circle"></i>
+                    <p>A confirmation email has been sent to your email address. Please check your inbox for booking details and any additional information.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

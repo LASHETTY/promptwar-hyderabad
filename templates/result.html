@@ -5,21 +5,64 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Your AI Travel Itinerary</title>
     <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 </head>
 <body>
     <main class="page-shell">
         <section class="result-panel">
             <div class="result-header">
                 <div>
-                    <span class="eyebrow">Your Travel Plan</span>
+                    <span class="eyebrow"><i class="fas fa-check-circle"></i> Your Travel Plan</span>
                     <h1>Personalized itinerary for {{ destination }}</h1>
-                    <p>Trip dates: {{ dates }} · Interests: {{ interests }}</p>
+                    <p><i class="fas fa-calendar-alt"></i> Trip dates: {{ dates }} · <i class="fas fa-heart"></i> Interests: {{ interests }}</p>
                 </div>
-                <a class="secondary-button" href="/">Create another plan</a>
+                <div class="result-actions">
+                    <a class="secondary-button" href="/"><i class="fas fa-plus"></i> Create another plan</a>
+                    <a class="primary-button" href="/book?destination={{ destination }}&dates={{ dates }}"><i class="fas fa-bookmark"></i> Book Now</a>
+                </div>
+            </div>
+
+            <div class="result-summary">
+                <span class="chip"><i class="fas fa-map-marker-alt"></i> Destination: {{ destination }}</span>
+                <span class="chip"><i class="fas fa-calendar"></i> Dates: {{ dates }}</span>
+                <span class="chip"><i class="fas fa-compass"></i> Interests: {{ interests or 'Balanced' }}</span>
             </div>
 
             <div class="result-card">
-                <pre>{{ plan }}</pre>
+                <div class="result-content">
+                    <pre>{{ plan }}</pre>
+                </div>
+            </div>
+
+            <div class="booking-suggestions">
+                <h2><i class="fas fa-lightbulb"></i> Ready to Book?</h2>
+                <p>Based on your itinerary, here are some booking recommendations:</p>
+                <div class="suggestions-grid">
+                    <div class="suggestion-card">
+                        <i class="fas fa-hotel"></i>
+                        <h3>Hotels</h3>
+                        <p>Find accommodations near your planned activities.</p>
+                        <a href="/book?type=hotel&destination={{ destination }}" class="secondary-button">Search Hotels</a>
+                    </div>
+                    <div class="suggestion-card">
+                        <i class="fas fa-plane"></i>
+                        <h3>Flights</h3>
+                        <p>Get the best deals for your travel dates.</p>
+                        <a href="/book?type=flight&destination={{ destination }}" class="secondary-button">Book Flights</a>
+                    </div>
+                    <div class="suggestion-card">
+                        <i class="fas fa-utensils"></i>
+                        <h3>Restaurants</h3>
+                        <p>Reserve tables at recommended dining spots.</p>
+                        <a href="/book?type=restaurant&destination={{ destination }}" class="secondary-button">Reserve Tables</a>
+                    </div>
+                    <div class="suggestion-card">
+                        <i class="fas fa-camera"></i>
+                        <h3>Activities</h3>
+                        <p>Book tours and experiences mentioned in your plan.</p>
+                        <a href="/book?type=activity&destination={{ destination }}" class="secondary-button">Book Activities</a>
+                    </div>
+                </div>
             </div>
         </section>
     </main>
