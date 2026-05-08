@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Planning Engine</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <main class="page-shell">
+        <section class="hero-panel">
+            <div class="hero-copy">
+                <span class="eyebrow">AI Travel Assistant</span>
+                <h1>Build your perfect trip in seconds.</h1>
+                <p>Enter your destination, dates, and preferences to receive a fully tailored itinerary with meals, activities, hotels, and packing tips.</p>
+            </div>
+            <div class="hero-image">
+                <img src="/static/images/hero.svg" alt="Travel planning illustration">
+            </div>
+        </section>
+
+        <section class="form-panel">
+            <div class="card card-form">
+                <div class="card-header">
+                    <div>
+                        <p class="card-title">Travel Plan Generator</p>
+                        <p class="card-subtitle">Fast AI-driven itinerary created for your journey.</p>
+                    </div>
+                </div>
+
+                {% if error %}
+                <div class="alert">{{ error }}</div>
+                {% endif %}
+
+                <form method="post" class="travel-form">
+                    <label>Destination</label>
+                    <input type="text" name="destination" placeholder="e.g. Goa, Lisbon, Tokyo" required>
+
+                    <label>Travel Dates</label>
+                    <input type="text" name="dates" placeholder="e.g. June 10 - June 15" required>
+
+                    <label>Interests</label>
+                    <input type="text" name="interests" placeholder="Food, culture, adventure, beaches">
+
+                    <div class="grid-two">
+                        <div>
+                            <label>Number of Travelers</label>
+                            <input type="number" name="travelers" min="1" value="1">
+                        </div>
+                        <div>
+                            <label>Budget</label>
+                            <select name="budget">
+                                <option selected>Moderate</option>
+                                <option>Budget</option>
+                                <option>Premium</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <label>Travel Style</label>
+                    <select name="style">
+                        <option selected>Balanced</option>
+                        <option>Relaxed</option>
+                        <option>Adventurous</option>
+                        <option>Luxury</option>
+                    </select>
+
+                    <button class="primary-button" type="submit">Generate Itinerary</button>
+                </form>
+            </div>
+
+            <div class="card card-features">
+                <div class="feature-item">
+                    <img src="/static/images/plan.svg" alt="Plan icon">
+                    <div>
+                        <p class="feature-title">Smart Daily Plans</p>
+                        <p>Automatically schedule your trip with optimized activities.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <img src="/static/images/food.svg" alt="Food icon">
+                    <div>
+                        <p class="feature-title">Local Recommendations</p>
+                        <p>Get curated dining, sightseeing, and transport suggestions.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <img src="/static/images/packing.svg" alt="Packing icon">
+                    <div>
+                        <p class="feature-title">Packing Guidance</p>
+                        <p>Receive a smart packing checklist tailored to your destination.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

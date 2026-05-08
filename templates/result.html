@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your AI Travel Itinerary</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <main class="page-shell">
+        <section class="result-panel">
+            <div class="result-header">
+                <div>
+                    <span class="eyebrow">Your Travel Plan</span>
+                    <h1>Personalized itinerary for {{ destination }}</h1>
+                    <p>Trip dates: {{ dates }} · Interests: {{ interests }}</p>
+                </div>
+                <a class="secondary-button" href="/">Create another plan</a>
+            </div>
+
+            <div class="result-card">
+                <pre>{{ plan }}</pre>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

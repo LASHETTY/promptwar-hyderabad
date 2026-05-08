@@ -1,38 +1,68 @@
 import os
-from flask import Flask, request, render_template_string
+from flask import Flask, request, render_template
 import google.generativeai as genai
 from dotenv import load_dotenv
 
 load_dotenv()
 
-genai.configure(api_key=os.getenv('GEMINI_API_KEY'))
+GEMINI_KEY = os.getenv('GEMINI_API_KEY')
+if GEMINI_KEY and GEMINI_KEY != 'your_api_key_here':
+    genai.configure(api_key=GEMINI_KEY)
+else:
+    GEMINI_KEY = None
 
 app = Flask(__name__)
 
+def build_prompt(destination, dates, interests, travelers, budget, style):
+    return (
+        f"Create a detailed travel itinerary for {destination} from {dates}. "
+        f"The plan is for {travelers} traveler(s). Interests: {interests}. "
+        f"Travel style: {style}. Budget: {budget}. "
+        "Include a daily schedule, top activities, dining suggestions, transportation tips, hotel recommendations, and a packing checklist. "
+        "Make the response easy to read and suitable for a weekend or week-long trip."
+    )
+
 @app.route('/', methods=['GET', 'POST'])
 def home():
+    error = None
     if request.method == 'POST':
-        destination = request.form['destination']
-        dates = request.form['dates']
-        interests = request.form['interests']
-        prompt = f"Create a detailed travel itinerary for {destination} from {dates}. Interests: {interests}. Include daily plans, recommendations, and tips."
-        model = genai.GenerativeModel('gemini-pro')
-        response = model.generate_content(prompt)
-        plan = response.text
-        return render_template_string('''
-        <h1>Travel Plan</h1>
-        <pre>{{ plan }}</pre>
-        <a href="/">Back</a>
-        ''', plan=plan)
-    return render_template_string('''
-    <h1>Travel Planning Engine</h1>
-    <form method="post">
-        Destination: <input name="destination"><br>
-        Dates: <input name="dates"><br>
-        Interests: <input name="interests"><br>
-        <input type="submit">
-    </form>
-    ''')
+        destination = request.form.get('destination', '').strip()
+        dates = request.form.get('dates', '').strip()
+        interests = request.form.get('interests', 'Relaxation and culture').strip()
+        travelers = request.form.get('travelers', '1').strip()
+        budget = request.form.get('budget', 'Moderate').strip()
+        style = request.form.get('style', 'Balanced').strip()
+
+        if not destination or not dates:
+            error = 'Please provide both destination and travel dates.'
+            return render_template('index.html', error=error)
+
+        if not GEMINI_KEY:
+            error = 'Missing Gemini API key. Add GEMINI_API_KEY to .env and restart the app.'
+            return render_template('index.html', error=error)
+
+        try:
+            prompt = build_prompt(destination, dates, interests, travelers, budget, style)
+            model = genai.GenerativeModel('gemini-pro')
+            response = model.generate_content(prompt)
+            plan = response.text
+            return render_template(
+                'result.html',
+                destination=destination,
+                dates=dates,
+                interests=interests,
+                plan=plan,
+            )
+        except Exception as exc:
+            error_text = str(exc)
+            if 'API_KEY_INVALID' in error_text or 'not valid' in error_text.lower():
+                error = (
+                    'Your Gemini API key is invalid. Please update GEMINI_API_KEY in .env with a valid key from Google AI Studio and restart the app.'
+                )
+            else:
+                error = f'Unable to generate your itinerary right now. {exc}'
+
+    return render_template('index.html', error=error)
 
 if __name__ == '__main__':
     app.run(debug=True)
